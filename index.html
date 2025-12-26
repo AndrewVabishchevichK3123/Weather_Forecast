@@ -10,7 +10,6 @@
 </head>
 <body>
     <div class="container">
-        <!-- Шапка приложения -->
         <header class="app-header">
             <h1><i class="fas fa-cloud-sun"></i> Прогноз погоды</h1>
             <div class="header-controls">
@@ -23,31 +22,24 @@
             </div>
         </header>
 
-        <!-- Индикатор загрузки -->
         <div id="loadingIndicator" class="loading-indicator hidden">
             <div class="spinner"></div>
             <p>Загрузка данных о погоде...</p>
         </div>
 
-        <!-- Сообщение об ошибке -->
         <div id="errorMessage" class="error-message hidden">
             <i class="fas fa-exclamation-triangle"></i>
             <p id="errorText"></p>
         </div>
 
-        <!-- Основной контент -->
         <main class="main-content">
-            <!-- Список городов (боковая панель на десктопе, сверху на мобильных) -->
             <div class="cities-sidebar">
                 <h2><i class="fas fa-map-marker-alt"></i> Мои города</h2>
                 <ul id="citiesList" class="cities-list">
-                    <!-- Города будут добавляться динамически -->
                 </ul>
             </div>
 
-            <!-- Основная область с прогнозом погоды -->
             <div class="weather-main">
-                <!-- Текущая погода -->
                 <div class="current-weather">
                     <div class="current-weather-header">
                         <h2 id="currentCityName">Текущее местоположение</h2>
@@ -90,11 +82,9 @@
                     </div>
                 </div>
 
-                <!-- Прогноз на 3 дня -->
                 <div class="forecast-container">
                     <h3><i class="fas fa-calendar-alt"></i> Прогноз на 3 дня</h3>
                     <div class="forecast-days">
-                        <!-- Прогноз будет добавляться динамически -->
                         <div class="forecast-day">
                             <div class="day-name">Сегодня</div>
                             <div class="day-icon"><i class="fas fa-question"></i></div>
@@ -119,7 +109,6 @@
         </main>
     </div>
 
-    <!-- Модальное окно для добавления города -->
     <div id="addCityModal" class="modal hidden">
         <div class="modal-content">
             <div class="modal-header">
@@ -147,7 +136,6 @@
         </div>
     </div>
 
-    <!-- Модальное окно для запроса геолокации -->
     <div id="geoModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">

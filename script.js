@@ -1,4 +1,3 @@
-// Конфигурация приложения
 const CONFIG = {
     // Используем бесплатный API GeoDB Cities, не требующий ключа
     GEO_API_URL: 'https://geocoding-api.open-meteo.com/v1/search',
@@ -6,7 +5,6 @@ const CONFIG = {
     CURRENT_WEATHER_API: 'https://api.open-meteo.com/v1/forecast'
 };
 
-// Состояние приложения
 const state = {
     cities: [],
     currentCityIndex: 0,
@@ -57,7 +55,6 @@ const domElements = {
     forecastDays: document.querySelectorAll('.forecast-day')
 };
 
-// Инициализация приложения
 function initApp() {
     loadState();
     setupEventListeners();
@@ -75,7 +72,6 @@ function initApp() {
     }
 }
 
-// Загрузка состояния из localStorage
 function loadState() {
     const savedData = localStorage.getItem('weather_app_data');
     if (savedData) {
@@ -625,7 +621,6 @@ function getWeatherInfo(weatherCode) {
     return weatherMap[weatherCode] || { description: 'Неизвестно', icon: 'fas fa-question' };
 }
 
-// Управление индикаторами
 function showLoading() {
     state.isLoading = true;
     domElements.loadingIndicator.classList.remove('hidden');
@@ -645,10 +640,8 @@ function hideError() {
     domElements.errorMessage.classList.add('hidden');
 }
 
-// Инициализация приложения при загрузке страницы
 document.addEventListener('DOMContentLoaded', initApp);
 
-// Добавляем отладочную информацию
 window.addEventListener('beforeunload', () => {
     console.log('Состояние перед закрытием:', state);
 });

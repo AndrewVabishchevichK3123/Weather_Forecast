@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка приложения -->
+        <header class="app-header">
+            <h1><i class="fas fa-cloud-sun"></i> Прогноз погоды</h1>
+            <div class="header-controls">
+                <button id="refreshBtn" class="btn-refresh" title="Обновить данные">
+                    <i class="fas fa-sync-alt"></i> Обновить
+                </button>
+                <button id="addCityBtn" class="btn-add-city">
+                    <i class="fas fa-plus"></i> Добавить город
+                </button>
+            </div>
+        </header>
+
+        <!-- Индикатор загрузки -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Загрузка данных о погоде...</p>
+        </div>
+
+        <!-- Сообщение об ошибке -->
+        <div id="errorMessage" class="error-message hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorText"></p>
+        </div>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Список городов (боковая панель на десктопе, сверху на мобильных) -->
+            <div class="cities-sidebar">
+                <h2><i class="fas fa-map-marker-alt"></i> Мои города</h2>
+                <ul id="citiesList" class="cities-list">
+                    <!-- Города будут добавляться динамически -->
+                </ul>
+            </div>
+
+            <!-- Основная область с прогнозом погоды -->
+            <div class="weather-main">
+                <!-- Текущая погода -->
+                <div class="current-weather">
+                    <div class="current-weather-header">
+                        <h2 id="currentCityName">Текущее местоположение</h2>
+                        <div class="location-indicator">
+                            <i class="fas fa-location-dot"></i>
+                            <span id="locationType">Автоматически</span>
+                        </div>
+                    </div>
+                    
+                    <div class="current-weather-details">
+                        <div class="temperature-display">
+                            <span id="currentTemp" class="temperature">--°</span>
+                            <div class="weather-icon-large">
+                                <i id="currentIcon" class="fas fa-question"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-info-grid">
+                            <div class="info-item">
+                                <i class="fas fa-temperature-high"></i>
+                                <span>Ощущается: <span id="feelsLike">--°</span></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Влажность: <span id="humidity">--%</span></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-wind"></i>
+                                <span>Ветер: <span id="windSpeed">-- м/с</span></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-compress-alt"></i>
+                                <span>Давление: <span id="pressure">-- гПа</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-description">
+                            <p id="weatherDescription">Загрузка данных о погоде...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прогноз на 3 дня -->
+                <div class="forecast-container">
+                    <h3><i class="fas fa-calendar-alt"></i> Прогноз на 3 дня</h3>
+                    <div class="forecast-days">
+                        <!-- Прогноз будет добавляться динамически -->
+                        <div class="forecast-day">
+                            <div class="day-name">Сегодня</div>
+                            <div class="day-icon"><i class="fas fa-question"></i></div>
+                            <div class="day-temp">--° / --°</div>
+                            <div class="day-desc">--</div>
+                        </div>
+                        <div class="forecast-day">
+                            <div class="day-name">Завтра</div>
+                            <div class="day-icon"><i class="fas fa-question"></i></div>
+                            <div class="day-temp">--° / --°</div>
+                            <div class="day-desc">--</div>
+                        </div>
+                        <div class="forecast-day">
+                            <div class="day-name">Послезавтра</div>
+                            <div class="day-icon"><i class="fas fa-question"></i></div>
+                            <div class="day-temp">--° / --°</div>
+                            <div class="day-desc">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно для добавления города -->
+    <div id="addCityModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-city"></i> Добавить город</h2>
+                <button id="closeModalBtn" class="btn-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cityInput"><i class="fas fa-search"></i> Введите название города:</label>
+                    <input type="text" id="cityInput" placeholder="Например: Москва">
+                    <div id="citySuggestions" class="suggestions-dropdown hidden"></div>
+                    <div id="cityError" class="error-text hidden"></div>
+                </div>
+                
+                <div class="modal-info">
+                    <p><i class="fas fa-info-circle"></i> После добавления города вы сможете переключаться между ними в боковой панели.</p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="cancelBtn" class="btn btn-secondary">Отмена</button>
+                <button id="saveCityBtn" class="btn btn-primary">Добавить город</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для запроса геолокации -->
+    <div id="geoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-location-dot"></i> Определение местоположения</h2>
+            </div>
+            
+            <div class="modal-body">
+                <div class="geo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <p>Разрешить доступ к вашей геолокации для отображения погоды в вашем текущем местоположении?</p>
+                <p class="geo-note">Если вы откажетесь, вам будет предложено ввести город вручную.</p>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="denyGeoBtn" class="btn btn-secondary">Ввести вручную</button>
+                <button id="allowGeoBtn" class="btn btn-primary">Разрешить доступ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
